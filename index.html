@@ -1,0 +1,854 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080308">
+<title>A Mischievous Little Fairytale — For Ashi 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:#10091e;color:#fff1fa;font-family:Poppins,sans-serif}
+:root{--pink:#f2a9d5;--purple:#a982df;--gold:#f3d69a}
+.page{position:absolute;inset:0;display:none;width:100%;height:100%;min-height:100vh;min-height:100dvh;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;text-align:center;padding:calc(75px + env(safe-area-inset-top)) 20px calc(45px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 100%,#633c82 0%,transparent 60%),linear-gradient(160deg,#10091e,#241337 55%,#110b20);opacity:0;transition:opacity .6s}
+.page.active{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;opacity:1}
+.page.active>*{flex-shrink:0}
+#p1,#p2{isolation:isolate;background:#10091e}
+#p1 .first-page-video,#p2 .second-page-video{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ z-index:0;
+ pointer-events:none;
+}
+#p1:before,#p2:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ background:linear-gradient(180deg,rgba(16,7,29,.48),rgba(20,8,34,.66) 48%,rgba(13,6,24,.82));
+ z-index:1;
+ pointer-events:none;
+}
+#p1>*:not(.first-page-video),#p2>*:not(.second-page-video){
+ position:relative;
+ z-index:2;
+}
+h1{font-family:"Dancing Script",cursive;color:#f6c6e9;font-size:clamp(38px,9vw,60px);text-shadow:0 0 25px #d48bdb;margin:15px 0}
+h2{font-family:"Dancing Script",cursive;font-size:34px;color:var(--gold);margin:12px}
+p{line-height:1.9;font-size:15px;color:#f8eaf7}
+button{border:1px solid #f3c3e8;background:linear-gradient(135deg,#754b9b,#b46d9c);color:white;border-radius:30px;padding:13px 25px;font:500 14px Poppins;margin:12px 5px;cursor:pointer;box-shadow:0 0 18px #b16caa66;transition:.3s}
+button:active{transform:scale(.94)}
+.small{font-size:12px;color:#e8c6e5}
+.flower{font-size:36px;animation:float 3s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-13px) rotate(8deg)}}
+.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.petal{position:absolute;top:-30px;color:#edb9e2;font-size:19px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:.1}}
+.cat{font-size:85px;display:inline-block;filter:drop-shadow(0 0 15px #f6b5e8);animation:catbounce 2s infinite ease-in-out}
+@keyframes catbounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-15px) rotate(4deg)}}
+.card{max-width:540px;width:100%;padding:25px 21px;border:1px solid #d8a6d866;border-radius:25px;background:#29183dcc;box-shadow:0 0 35px #b77cba22;margin:15px auto}
+.poem{font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.8;color:#ffedf9;white-space:pre-line}
+.divider{color:#e8b3d9;font-size:24px;margin:15px}
+#music{position:fixed;right:13px;top:calc(10px + env(safe-area-inset-top));z-index:20;background:#402650e8;border:1px solid #e8b7df;border-radius:30px;padding:8px}
+#music button{padding:8px 13px;margin:0;font-size:12px}
+.gate{font-size:75px;display:inline-block;animation:gateOpen 3s forwards}
+@keyframes gateOpen{0%{transform:perspective(400px) rotateY(0);filter:brightness(.4)}65%{transform:perspective(400px) rotateY(-80deg)}100%{transform:perspective(400px) rotateY(-100deg);opacity:.3}}
+.dance-page{background:radial-gradient(ellipse at 50% 15%,#704a92 0%,transparent 45%),linear-gradient(160deg,#180c29,#38204e,#170b27)}
+.dance-heading{width:100%;max-width:500px;margin:0 auto 5px;overflow:visible}
+.dance-heading svg{width:100%;overflow:visible}
+.dance-heading text{font-family:"Dancing Script",cursive;font-weight:700;fill:#ffe1f5;stroke:#a96cb5;stroke-width:.6px;paint-order:stroke;filter:drop-shadow(0 0 8px #efb1e8)}
+.stage-label{color:#f5d3e9;font-size:13px;letter-spacing:3px;text-transform:uppercase;margin:0 0 12px}
+.stage{position:relative;width:100%;max-width:390px;margin:0 auto;padding:10px;border-radius:25px;border:1px solid #f0bde4;background:linear-gradient(145deg,#4c2a64,#241432);box-shadow:0 0 25px #db9de655,inset 0 0 20px #e9b8e522}
+.stage:before{content:"✦  ✧  ✦  ✧  ✦";display:block;color:#f6d4a4;letter-spacing:13px;font-size:15px;padding:5px}
+.video-frame{width:100%;aspect-ratio:9/16;max-height:430px;overflow:hidden;background:radial-gradient(circle,#593c70,#180e25);border-radius:17px;position:relative;display:flex;align-items:center;justify-content:center}
+.video-frame video{width:100%;height:100%;object-fit:contain;display:block}
+.video-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;pointer-events:none}
+.video-placeholder .big{font-size:75px;margin-bottom:15px}
+.video-placeholder p{font-size:13px;color:#f5d6f0}
+.dance-caption{color:#f5c8e7;font-family:"Dancing Script",cursive;font-size:28px;margin:18px 0 5px}
+.dance-message{background:linear-gradient(145deg,#39204eaa,#21132faa);border:1px solid #dba5dc88;border-radius:25px;padding:24px 20px;width:100%;max-width:490px;margin:17px auto;box-shadow:0 0 25px #d28bd622}
+.dance-message p{font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.75;color:#fff0fa}
+.dance-message .signature{font-family:"Dancing Script",cursive;font-size:29px;color:#f6c3e9;text-align:right;margin-top:18px}
+.dance-next{background:linear-gradient(120deg,#9b61ad,#d181ad);border:1px solid #fbd4ee;font-size:13px;padding:15px 24px;animation:buttonGlow 2s infinite alternate}
+@keyframes buttonGlow{from{box-shadow:0 0 10px #e9a7e655}to{box-shadow:0 0 24px #e9a7e6aa}}
+#gift{font-size:105px;cursor:pointer;margin:25px;animation:float 2s infinite}
+#fireworksCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15;display:none}
+.royal-page{isolation:isolate;background:radial-gradient(ellipse at 50% 40%,#260810 0%,transparent 38%),radial-gradient(ellipse at 50% 100%,#190414 0%,transparent 60%),linear-gradient(180deg,#030204 0%,#090308 45%,#050206 100%)}
+.royal-page:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 20% 70%,rgba(112,8,28,.22),transparent 35%),radial-gradient(ellipse at 80% 45%,rgba(73,8,38,.22),transparent 40%),radial-gradient(ellipse at 50% 100%,rgba(130,12,40,.17),transparent 45%);animation:darkBreath 8s ease-in-out infinite alternate}
+.royal-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;background:linear-gradient(90deg,rgba(0,0,0,.65),transparent 22%,transparent 78%,rgba(0,0,0,.65)),linear-gradient(180deg,rgba(0,0,0,.15),transparent 45%,rgba(0,0,0,.6))}
+.royal-page>*{position:relative;z-index:1}
+@keyframes darkBreath{from{transform:scale(1);opacity:.55}to{transform:scale(1.12);opacity:1}}
+.royal-page h1{color:#e8c5c9;font-family:"Cormorant Garamond",serif;font-weight:600;letter-spacing:3px;text-transform:uppercase;font-size:clamp(35px,9vw,55px);text-shadow:0 0 8px #a20e30,0 0 25px #65051d,0 0 55px #39000d;animation:royalTitle 4s ease-in-out infinite alternate}
+@keyframes royalTitle{from{text-shadow:0 0 7px #72091d,0 0 18px #43000e}to{text-shadow:0 0 12px #e51b43,0 0 35px #79051f,0 0 65px #39000d}}
+.royal-page h2{color:#c78b9b;text-shadow:0 0 12px #870b2c,0 0 25px #3a0618}
+.royal-title{font-family:"Cormorant Garamond",serif;font-size:12px;letter-spacing:5px;text-transform:uppercase;color:#bd7a89}
+.royal-crown{font-size:76px;color:#d6a0a9;margin:10px 0 18px;filter:drop-shadow(0 0 8px #9b102b) drop-shadow(0 0 25px #5c071c);animation:crownRise 3s ease-in-out infinite}
+@keyframes crownRise{0%,100%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 8px #9b102b)}50%{transform:translateY(-9px) scale(1.08);filter:drop-shadow(0 0 22px #e31b46)}}
+.royal-seal{position:relative;overflow:hidden;border:1px solid #6d263b;border-radius:5px;background:linear-gradient(145deg,rgba(22,7,14,.97),rgba(7,4,9,.98));box-shadow:0 0 24px #720c2833,inset 0 0 35px #6c09201c}
+.royal-seal:before{content:"";position:absolute;inset:7px;border:1px solid rgba(151,69,91,.2);pointer-events:none}
+.royal-page .poem{color:#e5cbd0;font-size:20px;line-height:1.85;position:relative;z-index:1}
+.royal-page .divider{color:#a83c59;text-shadow:0 0 12px #a10b30}
+.royal-page button{background:linear-gradient(135deg,#17050d,#5b0b24,#230610);border:1px solid #a33b58;color:#f0d5dc;box-shadow:0 0 15px #870b2c55,inset 0 0 12px #8d173422;letter-spacing:.5px}
+.royal-page button:active{box-shadow:0 0 30px #e31b46}
+.royal-subtitle{color:#a77c88;letter-spacing:4px;font-size:10px;text-transform:uppercase;margin:8px 0 18px}
+.royal-warning{color:#9c6675;font-family:"Cormorant Garamond",serif;font-size:17px;font-style:italic;letter-spacing:1px;margin:5px 0 12px}
+.royal-candles{width:100%;display:flex;justify-content:space-evenly;align-items:flex-end;max-width:340px;margin:14px auto 18px}
+.candle{width:13px;height:48px;position:relative;border-radius:3px 3px 1px 1px;background:linear-gradient(90deg,#38101b,#9d3947,#2b0a14);box-shadow:0 0 15px #9b152c44}
+.candle:before{content:"";position:absolute;width:9px;height:17px;border-radius:50% 50% 45% 45%;background:radial-gradient(ellipse at 50% 75%,#fff0a6 0%,#ff8b32 35%,#d40c32 75%,transparent 100%);left:2px;top:-19px;filter:drop-shadow(0 0 8px #ff4b37);transform-origin:50% 100%;animation:flame 1.1s ease-in-out infinite alternate}
+.candle:nth-child(2):before{animation-delay:.3s}.candle:nth-child(3):before{animation-delay:.6s}.candle:nth-child(4):before{animation-delay:.2s}
+@keyframes flame{from{transform:rotate(-5deg) scale(.9);opacity:.8}to{transform:rotate(5deg) scale(1.12);opacity:1}}
+.royal-smoke{position:fixed;width:180px;height:180px;border-radius:50%;pointer-events:none;z-index:0;filter:blur(30px);opacity:.12;background:radial-gradient(circle,#a20d35,transparent 70%);animation:smokeDrift 13s ease-in-out infinite alternate}
+.royal-smoke.one{left:-90px;top:25%}.royal-smoke.two{right:-100px;top:55%;animation-delay:-6s}
+@keyframes smokeDrift{from{transform:translate(0,30px) scale(.8);opacity:.08}to{transform:translate(45px,-50px) scale(1.5);opacity:.2}}
+.royal-divider{width:75%;max-width:280px;height:1px;margin:10px auto;background:linear-gradient(90deg,transparent,#8c243f,transparent);box-shadow:0 0 10px #a10c32}
+.royal-page .royal-signature{font-family:"Dancing Script",cursive;font-size:34px;color:#d89ba9;text-align:right;text-shadow:0 0 15px #9b1736;margin-top:12px}
+.royal-page .royal-final{font-family:"Cormorant Garamond",serif;font-size:22px;line-height:1.8;color:#d9b6c0;text-shadow:0 0 12px #5d0a21}
+@media(max-width:420px){.dance-heading{max-width:350px}.dance-message{padding:21px 16px}.dance-message p{font-size:19px}.video-frame{max-height:390px}.page{padding-left:16px;padding-right:16px}.royal-page .poem{font-size:19px}}
+@media(max-height:650px){.page{padding-top:65px;padding-bottom:35px}.cat{font-size:65px}h1{font-size:40px}.card{padding:18px}}
+
+/* UPDATED INTRO SCREEN */
+#introScreen{
+ position:fixed;
+ inset:0;
+ z-index:1000;
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#000;
+}
+#introScreen video{
+ display:block;
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ opacity:1;
+ z-index:0;
+ transition:opacity 1s ease;
+}
+#introScreen.started video{opacity:1}
+#introScreen:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(180deg,rgba(12,4,22,.08),rgba(12,4,22,.25));
+ pointer-events:none;
+}
+#introStart{
+ position:absolute;
+ z-index:5;
+ color:#fff0fb;
+ font:500 14px Poppins,sans-serif;
+ letter-spacing:3px;
+ text-align:center;
+ text-shadow:0 0 15px #e8a5ff;
+ animation:introPulse 1.8s infinite alternate;
+ cursor:pointer;
+ padding:25px;
+}
+#introStart p{font-size:11px;margin-top:12px;letter-spacing:2px}
+@keyframes introPulse{
+ from{opacity:.55;text-shadow:0 0 8px #d98bd8}
+ to{opacity:1;text-shadow:0 0 25px #f4b5ff}
+}
+#introMessage{
+ position:absolute;
+ z-index:3;
+ left:8%;
+ right:8%;
+ top:72%;
+ text-align:center;
+ font-family:"Cormorant Garamond",serif;
+ font-size:clamp(23px,6vw,34px);
+ line-height:1.5;
+ color:#fff4ff;
+ text-shadow:0 0 8px #f2a9ff,0 0 20px #d77aff,0 0 35px #b45bff;
+ opacity:0;
+ transition:opacity 2s ease;
+ pointer-events:none;
+}
+#introMessage.show{opacity:1}
+#introSwipe{
+ position:absolute;
+ z-index:4;
+ left:0;
+ right:0;
+ bottom:11%;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:10px;
+ color:#fff0fb;
+ font:500 13px Poppins,sans-serif;
+ letter-spacing:2px;
+ text-shadow:0 0 12px #d98bd8;
+ opacity:0;
+ pointer-events:none;
+ transition:opacity .5s;
+}
+#introSwipe .arrow{font-size:40px;animation:introArrow 1s ease-in-out infinite}
+@keyframes introArrow{
+ 0%,100%{transform:translateX(-12px);opacity:.55}
+ 50%{transform:translateX(15px);opacity:1}
+}
+#introScreen.swipe-away{animation:introSwipeAway .85s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes introSwipeAway{to{transform:translateX(110%);opacity:.9}}
+
+/* UV WORLD WELCOME TRANSITION */
+#uvWorldTransition{
+ position:fixed;
+ inset:0;
+ z-index:999;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ padding:25px;
+ text-align:center;
+ background:radial-gradient(ellipse at 50% 45%,#56306f 0%,#21102f 48%,#08030d 100%);
+ opacity:0;
+ visibility:hidden;
+ transition:opacity 1s ease,visibility 1s ease;
+}
+#uvWorldTransition.show{
+ opacity:1;
+ visibility:visible;
+}
+#uvWorldTransition.hide{
+ opacity:0;
+}
+#uvWorldTransition h1{
+ font-family:"Dancing Script",cursive;
+ font-size:clamp(38px,9vw,58px);
+ color:#ffe0f5;
+ text-shadow:0 0 12px #e6a0ff,0 0 30px #b45bff;
+ margin:18px 0;
+}
+#uvWorldTransition p{
+ font-family:"Cormorant Garamond",serif;
+ font-size:21px;
+ color:#fbeafa;
+}
+#uvWorldTransition .belt{
+ margin-top:25px;
+ padding:14px 20px;
+ border:1px solid #f3c3e8;
+ border-radius:30px;
+ background:#754b9b88;
+ color:#fff;
+ font-size:clamp(13px,3.5vw,17px);
+ letter-spacing:1px;
+ box-shadow:0 0 25px #d88ce9;
+ animation:buttonGlow 1.5s infinite alternate;
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO: tap the black screen to start with sound -->
+<div id="introScreen">
+ <video id="introVideo" src="1000043327.mp4" playsinline webkit-playsinline preload="auto"></video>
+ <div id="introStart">
+  ✨ TAP TO BEGIN ✨
+  <p>A LITTLE MAGIC AWAITS YOU 💜</p>
+ </div>
+ <div id="introMessage"></div>
+ <div id="introSwipe">
+  <div class="arrow">➜</div>
+  <span>A LITTLE MAGIC AWAITS YOU 💜</span>
+ </div>
+</div>
+
+<!-- UV WORLD TRANSITION -->
+<div id="uvWorldTransition">
+ <div class="flower">✨ 💜 ✨</div>
+ <h1>WELCOME TO UV'S WORLD</h1>
+ <p>You're entering a little world of magic...</p>
+ <div class="belt">TIGHTEN YOUR SEAT BELT, PRINCESS! 💜</div>
+ <div class="flower" style="margin-top:25px">🌷 🦋 🌷</div>
+</div>
+
+<div class="petals" id="petals"></div>
+<canvas id="fireworksCanvas"></canvas>
+<div id="music"><button onclick="toggleMusic()" id="musicBtn">♫ Music: OFF</button></div>
+
+<!-- PAGE 1 -->
+<section class="page active" id="p1">
+ <video class="first-page-video" id="firstPageVideo" src="first-page-bg.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+ <div class="flower">🌷 🦋 🌷</div><div class="cat">🐱</div>
+ <p class="small">A tiny messenger has arrived...</p>
+ <h1>A Mischievous<br>Little Fairytale</h1><h2>For Princess Ashi 💜</h2>
+ <div class="card"><p>Excuse me... is Princess Ashi here?</p><p>Someone has prepared a little world<br>full of flowers, kittens and mischief.</p><p>And apparently, a very silly boy is responsible. 😼</p></div>
+ <button onclick="next(2)">Enter my little world ✨</button>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="p2">
+ <video class="second-page-video" id="secondPageVideo" src="./1000043089(1).mp4" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+ <div class="gate">🚪</div><h1>The Secret Garden</h1><div class="cat">🐈</div>
+ <div class="card"><p>Welcome, my little lily.</p><p>Beyond this little gate lies a garden where the flowers bloom purple, butterflies dance freely, and one tiny kitten has been waiting to meet you.</p></div>
+ <button onclick="next(3)">Follow the kitten 🐾</button>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="p3"><div class="flower">🌸 🦋 💜 🦋 🌸</div><h1>A Little Announcement!</h1><div class="cat">😼</div>
+ <div class="card"><p>Princess, before we continue...</p><p>Your royal entertainment committee has prepared something extremely important.</p><h2>A Dance Performance!</h2><p>Warning: The performer has absolutely no shame. 😭</p></div>
+ <button onclick="next(4)">Show me! 😂</button>
+</section>
+
+<!-- PAGE 4: SHINCHAN DANCE -->
+<section class="page dance-page" id="p4"><div class="flower">✨ 💜 ✨</div>
+ <div class="dance-heading"><svg viewBox="0 0 360 145" role="img"><defs><path id="danceArc" d="M 18,125 Q 180,-20 342,125"/></defs><text font-size="25" text-anchor="middle"><textPath href="#danceArc" startOffset="50%">Someone has arrived to dance for youuu!!</textPath></text></svg></div>
+ <div class="stage-label">✦ Your royal dance performance ✦</div>
+ <div class="stage"><div class="video-frame"><video id="shinchanVideo" src="./shinchan-dance.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+ <div class="video-placeholder" id="videoPlaceholder"><div class="big">💃</div><p>Our little dancer will appear here!</p><p style="margin-top:10px">The performance is waiting for its star. 😭</p></div></div></div>
+ <div class="dance-caption">Especially for you, Princess Ashi! 😭💜</div>
+ <div class="dance-message"><p>Umm, my little lily... 👉🏻👈🏻<br><br>Will you teach me how to dance? 🥺<br><br>You see, I don't really know how to dance, but I really, really want to dance with you someday. And I don't want to embarrass myself in front of my pretty princess. 😭<br><br>So you're officially responsible for teaching me, okayyy? 😤<br><br>And no refusing, princess!! I want to dance with you, even if I keep stepping on my own feet. 😭💜</p><div class="signature">— uv</div></div>
+ <div class="flower">🌷 🦋 🌷</div><button class="dance-next" onclick="next(5)">Okayyy, now take me to the next surprise, princess! 💜 →</button>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="p5"><div class="cat">🐱</div><h1>A Little Letter...</h1><div class="card"><p>Now that I've successfully embarrassed myself...</p><p>There's something a little more special I wanted to tell you.</p><p>No silly dance, no terrible jokes for a moment.</p><p>Just a few words for you, my little lily. 💜</p></div><button onclick="next(6)">Open your letter 🌷</button></section>
+
+<!-- PAGE 6 -->
+<section class="page" id="p6"><div class="flower">🌷 🦋 🌷</div><h1>A Mischievous<br>Little Fairytale</h1><h2>For My Ashi 💜</h2>
+ <div class="card poem">My little lily, if I were a painter,
+I'd probably forget how to paint,
+Because every time I imagined your smile,
+I'd end up smiling at the canvas instead.
+
+You've got this strange little magic,
+A little attitude, a little sweetness,
+Those adorable expressions of yours,
+And that laugh which deserves its own kingdom.
+
+And honestly, princess, one complaint...
+How can someone look so innocent
+While being such a professional troublemaker?
+I'm starting to suspect you've got secret powers. 😼</div><button onclick="next(7)">Turn the page 🌸</button>
+</section>
+
+<!-- PAGE 7 -->
+<section class="page" id="p7"><div class="card poem">If you ever find a tiny kitten following you,
+Don't be surprised. It's probably my representative,
+Sent to remind you that you're precious,
+And that someone is ridiculously fond of you.
+
+I'll be the silly boy making terrible jokes,
+The one challenging you to ridiculous dance battles,
+And yes, I'll probably lose every single one,
+Just to see that adorable smile of yours. 😭💜
+
+But beneath all my teasing, there's something true:
+I don't just want the pretty moments with you.
+I want the ordinary afternoons,
+The silly conversations, the unexpected laughter,
+And all the little tomorrows we haven't met yet.</div><div class="cat">🐈‍⬛</div><button onclick="next(8)">One last page... 💜</button></section>
+
+<!-- PAGE 8 -->
+<section class="page" id="p8"><div class="flower">🌷 🌷 🌷</div><h1>My Little Promise</h1>
+ <div class="card poem">And if one day you ask what my favourite fairytale is,
+I'll point towards a little purple lily garden
+And tell you:
+
+"It isn't a story about finding a princess.
+It's a story about a boy who hopes,
+With patience, laughter and countless little efforts,
+To become someone worthy of walking beside her."</div>
+ <h2>Forever your slightly ridiculous admirer,</h2><p>uv — the boy with a kingdom of silly jokes<br>and one very special princess. 💜</p><button onclick="next(9)">Enter the midnight kingdom ♛</button>
+</section>
+
+<!-- PAGE 9: THE DARK ROYAL VOW -->
+<section class="page royal-page" id="p9">
+ <div class="royal-smoke one"></div><div class="royal-smoke two"></div>
+ <div class="royal-candles"><div class="candle"></div><div class="candle"></div><div class="candle"></div><div class="candle"></div></div>
+ <div class="royal-crown">♛</div><div class="royal-title">The forbidden kingdom · Midnight decree</div>
+ <p class="royal-subtitle">All rise before the throne</p>
+ <h1>Her Dark Majesty</h1><h2>Princess of Darkness 🖤</h2>
+ <div class="royal-divider"></div><p class="royal-warning">"Some crowns are not inherited. They are simply destined."</p>
+ <div class="card royal-seal"><p class="royal-title">I · The royal proclamation</p><div class="divider">✦ ❦ ✦</div>
+  <p class="poem">To Ashi, the queen of this midnight kingdom,
+
+Let the ancient gates fall silent. Let the candles burn low. Let the moon hide behind the clouds.
+
+For tonight, a name shall be written into the oldest pages of this kingdom.
+
+Ashi.
+
+Not a queen who needs permission to rule. Not a princess waiting to be rescued. But a girl whose spirit is entirely her own.
+
+I hereby name you:
+
+THE PRINCESS OF DARKNESS.
+
+Keeper of the midnight garden.
+Guardian of the purple lilies.
+The beautiful mystery beneath the crimson moon.
+
+And should the entire kingdom fall into shadow, your crown shall still remain untouched.
+
+For darkness may surround your throne, but it shall never define who you are.</p>
+ </div>
+ <div class="royal-candles"><div class="candle"></div><div class="candle"></div><div class="candle"></div></div>
+ <div class="card royal-seal"><p class="royal-title">II · The oath of the midnight knight</p><div class="divider">🩸 ✦ 🖤 ✦ 🩸</div><h2>The Royal Promise</h2>
+  <p class="poem">Before this throne, beneath this crimson moon, I make my promise.
+
+I shall not mistake possession for devotion.
+I shall not mistake silence for loyalty.
+I shall not mistake control for love.
+
+I will earn my place through patience.
+I will prove my words through actions.
+I will stand beside you without asking you to become someone else.
+
+I shall respect your decision even when I miss you.
+I shall celebrate your victories everytime 
+I shall wait for you even you are late because i k you don't belong but i belong to you so yep
+
+And if I ever fall short of these words, I will take responsibility and do better.
+
+That is my oath.
+Not to own a queen…
+but to become someone she can trust.</p>
+ </div>
+ <div class="card royal-seal"><p class="royal-title">III · The final decree</p><div class="divider">☾ ✦ 🥀 ✦ ☽</div>
+  <p class="royal-final">Let the moon remember this night.
+
+Let the shadows carry her name.
+Let the purple lilies bloom beneath her throne.
+
+And let every corner of this strange little kingdom know…
+
+Its princess was never meant to be kept in a tower.
+
+She was born to choose her own path.</p>
+  <div class="royal-divider"></div><h2>By moonlight and eternal roses,</h2><p class="royal-signature">— uv</p>
+ </div>
+ <p class="royal-warning">The kingdom awaits its princess...</p><div class="royal-crown">♛</div>
+ <button onclick="next(10)">Enter the throne room, Princess 🖤</button>
+</section>
+
+<!-- PAGE 10: GIFT -->
+<section class="page" id="p10"><h1>A Tiny Gift...</h1><p>Your kitten has brought something for you.</p>
+ <div id="gift" onclick="openGift()">🎁</div><p id="giftText">Tap the gift, princess! 💜</p>
+ <div class="card" id="reveal" style="display:none"><div class="cat">🐱💜</div><h2>For My Little Lily</h2><p>If I could give you one thing, it would be the ability to see yourself through the eyes of someone who finds your little expressions, your laughter and your entire personality so precious.</p><p>Keep being wonderfully you, princess. 🌷</p><h2>— uv</h2></div>
+ <button onclick="next(11)">One final surprise 💜</button>
+</section>
+
+<!-- PAGE 11: ENDING -->
+<section class="page" id="p11"><div class="flower">🦋 🌷 🦋</div><div class="cat">🐱</div><h1>End of this little tale...</h1>
+ <div class="card"><h2>But not the story. 💜</h2><p>Some stories are too beautiful to end on a single page.</p><p>So here's to more silly moments, more laughter, more little surprises and many more memories.</p><p>And princess, please remember...</p><h2>You deserve all the flowers. 🌷</h2><p>With all my silly little efforts,<br><b>uv 💜</b></p></div><button onclick="next(1)">Read it again ↻</button>
+</section>
+
+<script>
+let current=1;
+
+/* INTRO VIDEO: TAP TO START WITH SOUND */
+
+const introScreen=document.getElementById('introScreen');
+const introVideo=document.getElementById('introVideo');
+const introSwipe=document.getElementById('introSwipe');
+const introStart=document.getElementById('introStart');
+const introMessage=document.getElementById('introMessage');
+const welcomeTransition=document.getElementById('uvWorldTransition');
+
+let introStarted=false;
+let introLoopingEnding=false;
+let introTransitionStarted=false;
+let introEndTimer=null;
+let messageTimer=null;
+
+const introWords="I wish we can see the Beauty of the world together someday. 💜";
+
+function showIntroMessage(){
+ introMessage.classList.add('show');
+ introMessage.textContent="";
+ let i=0;
+
+ function writeLetter(){
+  if(i<introWords.length && !introTransitionStarted){
+   introMessage.textContent+=introWords.charAt(i);
+   i++;
+   messageTimer=setTimeout(writeLetter,85);
+  }
+ }
+ writeLetter();
+}
+
+function startIntro(){
+ if(introStarted || introTransitionStarted)return;
+
+ introStarted=true;
+ introScreen.classList.add('started');
+ introStart.style.display='none';
+
+ introVideo.muted=false;
+ introVideo.defaultMuted=false;
+ introVideo.volume=1;
+ introVideo.loop=false;
+
+ introVideo.play().then(()=>{
+  setTimeout(()=>{
+   if(!introTransitionStarted){
+    showIntroMessage();
+   }
+  },3500);
+ }).catch(()=>{
+  introStarted=false;
+  introScreen.classList.remove('started');
+  introStart.style.display='block';
+  introStart.innerHTML='TAP TO PLAY WITH SOUND';
+ });
+}
+
+introStart.addEventListener('click',startIntro);
+
+introScreen.addEventListener('click',()=>{
+ if(!introStarted)startIntro();
+});
+
+/* INTRO TO UV WORLD TRANSITION */
+
+function revealFirstPage(){
+ if(introTransitionStarted)return;
+
+ introTransitionStarted=true;
+
+ clearTimeout(introEndTimer);
+ clearTimeout(messageTimer);
+
+ introVideo.pause();
+ introVideo.currentTime=0;
+
+ introSwipe.style.opacity='0';
+ introScreen.classList.add('swipe-away');
+
+ introScreen.addEventListener('animationend',()=>{
+  introScreen.remove();
+
+  welcomeTransition.classList.add('show');
+
+  setTimeout(()=>{
+   welcomeTransition.classList.add('hide');
+
+   setTimeout(()=>{
+    welcomeTransition.remove();
+    next(1);
+   },1000);
+
+  },5000);
+
+ },{once:true});
+}
+
+function beginIntroEnding(){
+ if(introLoopingEnding || introTransitionStarted)return;
+
+ introLoopingEnding=true;
+
+ const loopStart=Math.max(
+  0,(introVideo.duration||25)-1.6
+ );
+
+ try{
+  introVideo.currentTime=loopStart;
+ }catch(e){}
+
+ introVideo.play().catch(()=>{});
+ introSwipe.style.opacity='1';
+
+ introEndTimer=setTimeout(revealFirstPage,3200);
+}
+
+introVideo.addEventListener('ended',beginIntroEnding);
+
+introVideo.addEventListener('timeupdate',()=>{
+ if(
+  introLoopingEnding &&
+  !introTransitionStarted &&
+  introVideo.duration &&
+  introVideo.currentTime>=introVideo.duration-.12
+ ){
+  introVideo.currentTime=Math.max(0,introVideo.duration-1.6);
+  introVideo.play().catch(()=>{});
+ }
+});
+
+introVideo.addEventListener('error',()=>{
+ introStart.style.display='block';
+ introStart.textContent='INTRO VIDEO COULD NOT LOAD';
+});
+
+/* PAGE NAVIGATION */
+
+function next(n){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ current=n;
+ const page=document.getElementById('p'+n);
+ if(!page)return;
+
+ page.classList.add('active');
+ page.scrollTop=0;
+
+ const firstBg=document.getElementById('firstPageVideo');
+ const secondBg=document.getElementById('secondPageVideo');
+ const danceVideo=document.getElementById('shinchanVideo');
+
+ if(n===1){
+  firstBg.play().catch(()=>{});
+ }else{
+  firstBg.pause();
+ }
+
+ if(n===2){
+  secondBg.play().catch(()=>{});
+ }else{
+  secondBg.pause();
+ }
+
+ if(n===4){
+  danceVideo.muted=true;
+  danceVideo.loop=true;
+  danceVideo.playsInline=true;
+  danceVideo.play().catch(()=>{});
+ }else{
+  danceVideo.pause();
+ }
+}
+
+/* BACKGROUND VIDEOS */
+
+const firstPageVideo=document.getElementById('firstPageVideo');
+firstPageVideo.muted=true;
+firstPageVideo.loop=true;
+firstPageVideo.playsInline=true;
+
+const secondPageVideo=document.getElementById('secondPageVideo');
+secondPageVideo.muted=true;
+secondPageVideo.loop=true;
+secondPageVideo.playsInline=true;
+
+/* DANCE VIDEO */
+
+const danceVideo=document.getElementById('shinchanVideo');
+const videoPlaceholder=document.getElementById('videoPlaceholder');
+
+danceVideo.muted=true;
+danceVideo.loop=true;
+danceVideo.playsInline=true;
+
+danceVideo.addEventListener('canplay',()=>{
+ videoPlaceholder.style.display='none';
+});
+
+danceVideo.addEventListener('error',()=>{
+ videoPlaceholder.style.display='flex';
+});
+
+/* GIFT + FIREWORKS */
+
+let giftOpened=false;
+
+function openGift(){
+ if(giftOpened)return;
+ giftOpened=true;
+ document.getElementById('gift').textContent='🎀';
+ document.getElementById('giftText').textContent='Surprise, Princess! 💜';
+ document.getElementById('reveal').style.display='block';
+ startFireworks();
+}
+
+const fireworksCanvas=document.getElementById('fireworksCanvas');
+const ctx=fireworksCanvas.getContext('2d');
+let particles=[],fireworksRunning=false,fireworksStart=0,lastLaunch=0;
+const fireworkColors=['#ffb6e6','#d9a7ff','#ffe6a8','#ffffff','#f58acb','#a98bff','#ffcfeb'];
+
+function resizeFireworks(){
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ fireworksCanvas.width=innerWidth*dpr;
+ fireworksCanvas.height=innerHeight*dpr;
+ fireworksCanvas.style.width=innerWidth+'px';
+ fireworksCanvas.style.height=innerHeight+'px';
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+
+window.addEventListener('resize',resizeFireworks);
+resizeFireworks();
+
+function launchFirework(x,y){
+ const color=fireworkColors[Math.floor(Math.random()*fireworkColors.length)];
+ const count=65+Math.floor(Math.random()*35);
+
+ for(let i=0;i<count;i++){
+  const angle=Math.PI*2*i/count,speed=1.5+Math.random()*5;
+  particles.push({
+   x,y,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   alpha:1,
+   decay:.008+Math.random()*.012,
+   radius:1.5+Math.random()*2.2,
+   color,
+   gravity:.045+Math.random()*.035,
+   trail:[]
+  });
+ }
+}
+
+function startFireworks(){
+ if(fireworksRunning)return;
+
+ fireworksRunning=true;
+ fireworksStart=performance.now();
+ lastLaunch=0;
+ fireworksCanvas.style.display='block';
+ resizeFireworks();
+
+ const w=innerWidth,h=innerHeight;
+ launchFirework(w*.5,h*.35);
+ launchFirework(w*.22,h*.48);
+ launchFirework(w*.78,h*.43);
+ launchFirework(w*.35,h*.22);
+ launchFirework(w*.68,h*.25);
+
+ requestAnimationFrame(animateFireworks);
+}
+
+function animateFireworks(timestamp){
+ if(!fireworksRunning)return;
+
+ const elapsed=timestamp-fireworksStart,w=innerWidth,h=innerHeight;
+ ctx.clearRect(0,0,w,h);
+
+ if(elapsed<5500&&timestamp-lastLaunch>430){
+  launchFirework(w*(.12+Math.random()*.76),h*(.12+Math.random()*.48));
+  lastLaunch=timestamp;
+ }
+
+ for(let i=particles.length-1;i>=0;i--){
+  const p=particles[i];
+  p.trail.push({x:p.x,y:p.y});
+  if(p.trail.length>4)p.trail.shift();
+
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.vx*=.985;
+  p.vy*=.985;
+  p.vy+=p.gravity;
+  p.alpha-=p.decay;
+
+  if(p.alpha<=0){
+   particles.splice(i,1);
+   continue;
+  }
+
+  ctx.globalAlpha=p.alpha;
+
+  if(p.trail.length>1){
+   ctx.beginPath();
+   ctx.moveTo(p.trail[0].x,p.trail[0].y);
+   for(let j=1;j<p.trail.length;j++){
+    ctx.lineTo(p.trail[j].x,p.trail[j].y);
+   }
+   ctx.strokeStyle=p.color;
+   ctx.lineWidth=1.5;
+   ctx.stroke();
+  }
+
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+  ctx.fillStyle=p.color;
+  ctx.shadowBlur=13;
+  ctx.shadowColor=p.color;
+  ctx.fill();
+  ctx.shadowBlur=0;
+ }
+
+ ctx.globalAlpha=1;
+
+ if(elapsed<6500||particles.length>0){
+  requestAnimationFrame(animateFireworks);
+ }else{
+  ctx.clearRect(0,0,w,h);
+  fireworksCanvas.style.display='none';
+  fireworksRunning=false;
+ }
+}
+
+/* FLOATING PETALS */
+
+const petals=document.getElementById('petals');
+
+for(let i=0;i<25;i++){
+ let e=document.createElement('span');
+ e.className='petal';
+ e.textContent=['🌸','💜','🌷','✨'][i%4];
+ e.style.left=Math.random()*100+'%';
+ e.style.animationDuration=(6+Math.random()*9)+'s';
+ e.style.animationDelay=(-Math.random()*12)+'s';
+ petals.appendChild(e);
+}
+
+/* ORIGINAL AMBIENT MELODY */
+
+let audioCtx=null,playing=false,melodyTimer=null,step=0;
+const notes=[261.63,329.63,392,329.63,293.66,349.23,440,392];
+
+function playNote(){
+ if(!audioCtx||!playing)return;
+
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+ osc.type='sine';
+ osc.frequency.value=notes[step%notes.length];
+
+ gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.045,audioCtx.currentTime+.08);
+ gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.65);
+
+ osc.connect(gain);
+ gain.connect(audioCtx.destination);
+ osc.start();
+ osc.stop(audioCtx.currentTime+.7);
+ step++;
+}
+
+function toggleMusic(){
+ if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+ if(audioCtx.state==='suspended')audioCtx.resume();
+
+ playing=!playing;
+ document.getElementById('musicBtn').textContent=playing?'♫ Music: ON':'♫ Music: OFF';
+
+ if(playing){
+  playNote();
+  melodyTimer=setInterval(playNote,550);
+ }else{
+  clearInterval(melodyTimer);
+ }
+}
+
+/* SWIPE NAVIGATION */
+
+let startX=0;
+
+document.addEventListener('touchstart',e=>{
+ startX=e.changedTouches[0].screenX;
+},{passive:true});
+
+document.addEventListener('touchend',e=>{
+ let dx=e.changedTouches[0].screenX-startX;
+
+ if(Math.abs(dx)>90){
+  if(dx<0&&current<11)next(current+1);
+  if(dx>0&&current>1)next(current-1);
+ }
+},{passive:true});
+</script>
+</body>
+</html>
